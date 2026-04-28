@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoshina Hosting - Digital Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --bg: #0f0f0f;
+    --bg2: #1a1a1a;
+    --bg3: #242424;
+    --blue: #1a6ef5;
+    --blue-light: #4d9fff;
+    --accent: #00d4ff;
+    --text: #ffffff;
+    --text-muted: #888;
+    --text-sub: #aaa;
+    --border: #2a2a2a;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 20px 20px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 50;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .brand-name span { color: var(--blue-light); }
+
+  .brand-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .header-icons {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-size: 1.3rem;
+    margin-top: 4px;
+  }
+
+  .header-icons span { cursor: pointer; }
+
+  /* SEARCH */
+  .search-wrap {
+    padding: 14px 20px;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg3);
+    border-radius: 14px;
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+  }
+
+  .search-box input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    width: 100%;
+  }
+
+  .search-box input::placeholder { color: var(--text-muted); }
+
+  /* HERO */
+  .hero {
+    padding: 16px 20px 24px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(26,110,245,0.15);
+    border: 1px solid rgba(26,110,245,0.3);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    color: var(--blue-light);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero h1 span { color: var(--blue-light); }
+
+  .hero-sub {
+    color: var(--text-sub);
+    font-size: 0.88rem;
+    margin-bottom: 20px;
+  }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 0 20px 24px;
+  }
+
+  .stat-card {
+    background: var(--bg2);
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--blue-light);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* CATEGORY TABS */
+  .tabs-wrap {
+    padding: 0 20px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    width: max-content;
+  }
+
+  .tab {
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--text-muted);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab.active {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+  }
+
+  /* SECTION TITLE */
+  .section-header {
+    padding: 0 20px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-header h2 {
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .section-header .underline {
+    width: 32px;
+    height: 3px;
+    background: var(--blue);
+    border-radius: 2px;
+    margin-top: 4px;
+  }
+
+  /* PRODUCT LIST */
+  .product-list {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .product-item {
+    background: var(--bg2);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+
+  .product-item:active { border-color: var(--blue); }
+
+  .product-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(26,110,245,0.15);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .product-info { flex: 1; }
+
+  .product-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge-hot {
+    background: rgba(26,110,245,0.2);
+    color: var(--blue-light);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-new {
+    background: rgba(0,212,255,0.15);
+    color: var(--accent);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+
+  .product-cat {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .product-price-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .price-old {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+
+  .price-new {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--blue-light);
+  }
+
+  .btn-beli {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-beli:hover { background: var(--blue-light); }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 24px 20px; }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    display: flex;
+    padding: 12px 0 20px;
+  }
+
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .nav-item.active { color: var(--blue-light); }
+
+  .nav-item .icon { font-size: 1.3rem; }
+
+  /* WHATSAPP BUTTON */
+  .wa-btn {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+    text-decoration: none;
+    z-index: 40;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div class="brand-name">HOSHINA<span>HOSTING</span></div>
+    <div class="brand-sub">digital panel</div>
+  </div>
+  <div class="header-icons">
+    <span>🔔</span>
+    <span>🛒</span>
+    <span>↪️</span>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" placeholder="Cari produk...">
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">✨ #1 Digital Panel Indonesia</div>
+  <h1>Hosting Murah<br><span>& Panel Kece</span></h1>
+  <div class="hero-sub">Aman, Cepat, Terpercaya • 24/7 Support</div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-card">
+    <span class="stat-num">500+</span>
+    <div class="stat-label">Pelanggan</div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-num">50+</span>
+    <div class="stat-label">Produk</div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-num">24/7</span>
+    <div class="stat-label">Support</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <div class="tab active" onclick="filterTab(this, 'semua')">Semua</div>
+    <div class="tab" onclick="filterTab(this, 'panel')">Panel</div>
+    <div class="tab" onclick="filterTab(this, 'vps')">VPS</div>
+    <div class="tab" onclick="filterTab(this, 'hosting')">Hosting</div>
+    <div class="tab" onclick="filterTab(this, 'domain')">Domain</div>
+  </div>
+</div>
+
+<!-- FLASH SALE -->
+<div class="section-header">
+  <div>
+    <h2>🔥 Flash Sale</h2>
+    <div class="underline"></div>
+  </div>
+</div>
+
+<div class="product-list" id="product-list">
+
+  <div class="product-item" data-cat="panel">
+    <div class="product-icon">🎮</div>
+    <div class="product-info">
+      <div class="product-name">Pterodactyl Panel <span class="badge-hot">HOT</span></div>
+      <div class="product-cat">Panel</div>
+      <div class="product-price-wrap">
+        <span class="price-old">Rp 30.000</span>
+        <span class="price-new">Rp 15.000</span>
+      </div>
+    </div>
+    <a href="https://t.me/hoshinahosting" class="btn-beli">Beli</a>
+  </div>
+
+  <div class="product-item" data-cat="vps">
+    <div class="product-icon">🖥️</div>
+    <div class="product-info">
+      <div class="product-name">VPS 1GB RAM <span class="badge-new">NEW</span></div>
+      <div class="product-cat">VPS</div>
+      <div class="product-price-wrap">
+        <span class="price-new">Rp 50.000</span>
+      </div>
+    </div>
+    <a href="https://t.me/hoshinahosting" class="btn-beli">Beli</a>
+  </div>
+
+  <div class="product-item" data-cat="vps">
+    <div class="product-icon">⚡</div>
+    <div class="product-info">
+      <div class="product-name">VPS 2GB RAM <span class="badge-hot">HOT</span></div>
+      <div class="product-cat">VPS</div>
+      <div class="product-price-wrap">
+        <span class="price-old">Rp 120.000</span>
+        <span class="price-new">Rp 90.000</span>
+      </div>
+    </div>
+    <a href="https://t.me/hoshinahosting" class="btn-beli">Beli</a>
+  </div>
+
+  <div class="product-item" data-cat="hosting">
+    <div class="product-icon">🌐</div>
+    <div class="product-info">
+      <div class="product-name">Shared Hosting Starter</div>
+      <div class="product-cat">Hosting</div>
+      <div class="product-price-wrap">
+        <span class="price-new">Rp 20.000</span>
+      </div>
+    </div>
+    <a href="https://t.me/hoshinahosting" class="btn-beli">Beli</a>
+  </div>
+
+  <div class="product-item" data-cat="hosting">
+    <div class="product-icon">🚀</div>
+    <div class="product-info">
+      <div class="product-name">Shared Hosting Pro <span class="badge-hot">HOT</span></div>
+      <div class="product-cat">Hosting</div>
+      <div class="product-price-wrap">
+        <span class="price-old">Rp 60.000</span>
+        <span class="price-new">Rp 40.000</span>
+      </div>
+    </div>
+    <a href="https://t.me/hoshinahosting" class="btn-beli">Beli</a>
+  </div>
+
+  <div class="product-item" data-cat="domain">
+    <div class="product-icon">🔗</div>
+    <div class="product-info">
+      <div class="product-name">Domain .com</div>
+      <div class="product-cat">Domain</div>
+      <div class="product-price-wrap">
+        <span class="price-new">Rp 150.000</span>
+      </div>
+    </div>
+    <a href="https://t.me/hoshinahosting" class="btn-beli">Beli</a>
+  </div>
+
+  <div class="product-item" data-cat="domain">
+    <div class="product-icon">🇮🇩</div>
+    <div class="product-info">
+      <div class="product-name">Domain .my.id <span class="badge-new">NEW</span></div>
+      <div class="product-cat">Domain</div>
+      <div class="product-price-wrap">
+        <span class="price-old">Rp 30.000</span>
+        <span class="price-new">Rp 15.000</span>
+      </div>
+    </div>
+    <a href="https://t.me/hoshinahosting" class="btn-beli">Beli</a>
+  </div>
+
+  <div class="product-item" data-cat="panel">
+    <div class="product-icon">🛠️</div>
+    <div class="product-info">
+      <div class="product-name">Panel Bot Telegram</div>
+      <div class="product-cat">Panel</div>
+      <div class="product-price-wrap">
+        <span class="price-new">Rp 25.000</span>
+      </div>
+    </div>
+    <a href="https://t.me/hoshinahosting" class="btn-beli">Beli</a>
+  </div>
+
+</div>
+
+<!-- WA BUTTON -->
+<a href="https://t.me/hoshinahosting" class="wa-btn">✈️</a>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="nav-item active">
+    <span class="icon">🏠</span>
+    Beranda
+  </div>
+  <div class="nav-item">
+    <span class="icon">📋</span>
+    Pesanan
+  </div>
+  <div class="nav-item">
+    <span class="icon">💳</span>
+    Payment
+  </div>
+</div>
+
+<script>
+function filterTab(el, cat) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.product-item').forEach(item => {
+    if (cat === 'semua' || item.dataset.cat === cat) {
+      item.style.display = 'flex';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
